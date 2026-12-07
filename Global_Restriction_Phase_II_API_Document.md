@@ -53,16 +53,21 @@ The following tables are described in the SDS. This is a logical summary, not a 
 
 ### `T_LT_GR_RULE_GROUP`
 
-| Field | SDS definition |
-|---|---|
-| `RG_GROUP_KEY` | Numeric primary key |
-| `RG_GROUP_CODE`, `RG_GROUP_NAME` | Group identifier and display name |
-| `RG_OBJECT` | Object/view to query |
-| `RG_DEFAULT_CONDITION` | Default filter condition |
-| `RG_KEY_COLUMN` | Object column used as the key |
-| `RG_REMARKS` | Optional remarks |
-| Audit fields | Created/modified user and date |
-| Filter/lock fields | `RG_FILTER_0`–`RG_FILTER_9`, `RG_LOCK_KEY` |
+| Column | Data type/length | Nullable | Remarks |
+|---|---|---|---|
+| `RG_GROUP_KEY` | `NUMBER` | No | Group key |
+| `RG_GROUP_CODE` | `VARCHAR2(50 BYTE)` | No | Group code |
+| `RG_GROUP_NAME` | `VARCHAR2(240 BYTE)` | No | Group name |
+| `RG_OBJECT` | `VARCHAR2(240 BYTE)` | No | Rule object/view |
+| `RG_DEFAULT_CONDITION` | `VARCHAR2(4000 BYTE)` | No | Default object condition |
+| `RG_KEY_COLUMN` | `VARCHAR2(30 BYTE)` | No | Object key column |
+| `RG_REMARKS` | `VARCHAR2(2000 BYTE)` | Yes | Remarks |
+| `RG_CREATED_BY` | `VARCHAR2(30 BYTE)` | No | Created by |
+| `RG_CREATED_ON` | `DATE` | No | Created on |
+| `RG_MODIFIED_BY` | `VARCHAR2(30 BYTE)` | Yes | Modified by |
+| `RG_MODIFIED_ON` | `DATE` | Yes | Modified on |
+| `RG_FILTER_0`–`RG_FILTER_9` | `VARCHAR2(240 BYTE)` each | Yes | Filter fields |
+| `RG_LOCK_KEY` | `NUMBER` | Yes | Lock key |
 
 ### `T_LT_GR_RULES`
 
